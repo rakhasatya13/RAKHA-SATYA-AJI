@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-blush-canvas: #fff7f8;
+  --color-blush-soft: #fcecef;
+  --color-blush-border: #eed2d9;
+  --color-rose-ink: #2f1922;
+  --color-rose-muted: #65434f;
+  --color-rose-accent: #b83761;
+  --color-rose-accent-hover: #992a4f;
+  --color-petal-light: #f6c6d3;
+  --color-petal-deep: #e89bb0;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #fff7f8;
+  --surface: #ffffff;
+  --surface-soft: #fcecef;
+  --border-hairline: #eed2d9;
+  --ink: #2f1922;
+  --ink-muted: #65434f;
+  --accent: #b83761;
+  --accent-hover: #992a4f;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Romantic Ambient Petal Drift */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28px, 48vh, 0) rotate(145deg);
+    opacity: 0.62;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(310deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-fall-reverse {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(20deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  55% {
+    transform: translate3d(-26px, 52vh, 0) rotate(-130deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(20px, 108vh, 0) rotate(-290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes burst-rise {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--bx, 0px), 0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx-end, 0px), -54px, 0) scale(1.15);
+  }
+}
+
+@keyframes disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-petal {
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-petal-alt {
+  animation-name: petal-fall-reverse;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-view-enter {
+  animation: view-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-float {
+  animation: soft-float 4.5s ease-in-out infinite;
+}
+
+.animate-heart-pop {
+  animation: heart-pop 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-burst-rise {
+  animation: burst-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-disc-spin {
+  animation: disc-spin 11s linear infinite;
+}
+
+.animate-disc-paused {
+  animation: disc-spin 11s linear infinite;
+  animation-play-state: paused;
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-eq-2 {
+  animation: eq-bar 0.65s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+
+/* Marquee divider */
+@keyframes marquee-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 34s linear infinite;
+}
+
+/* Lined paper subtle texture for notebook */
+.notebook-paper {
+  background-color: #ffffff;
+  background-image: linear-gradient(to bottom, transparent 31px, #f7e4e9 32px);
+  background-size: 100% 32px;
+}
+
+/* Romantic memory-switch transitions (compositor-only) */
+@keyframes lightbox-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lightbox-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-38px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes caption-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes card-stagger {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ken-burns-soft {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes switch-petal {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 0px), 10px, 0) scale(0.6) rotate(0deg);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx-end, 0px), -68px, 0) scale(1.1) rotate(55deg);
+  }
+}
+
+.animate-lightbox-next {
+  animation: lightbox-next 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-lightbox-prev {
+  animation: lightbox-prev 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-caption-rise {
+  animation: caption-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.animate-card-stagger {
+  animation: card-stagger 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ken-burns {
+  animation: ken-burns-soft 6.5s ease-out forwards;
+}
+
+.animate-switch-petal {
+  animation: switch-petal 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-petal-alt,
+  .animate-soft-float,
+  .animate-disc-spin,
+  .animate-marquee,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-view-enter,
+  .animate-burst-rise,
+  .animate-lightbox-next,
+  .animate-lightbox-prev,
+  .animate-caption-rise,
+  .animate-card-stagger,
+  .animate-ken-burns,
+  .animate-switch-petal {
+    animation: none !important;
+  }
+}
